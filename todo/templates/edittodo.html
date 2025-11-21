@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+ {% load crispy_forms_tags %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+
+<style>
+    .container {
+    width: 90%;
+
+    margin: auto;
+}
+
+.header {
+    height: 80px;
+    border: 1px solid black;
+    margin-bottom: 20px;
+}
+
+.main-box {
+    display: flex;
+    border: 1px solid black;
+    padding: 30px;
+}
+
+.left-box, .right-box {
+    width: 50%;
+    border-right: 1px solid black;
+    padding: 20px;
+}
+.left-box form {
+    width: 100%;
+    max-width: 350px;
+}
+
+
+.right-box {
+    border-right: none;
+    border-left: 1px solid black;
+}
+
+.field, .task, .buttons {
+    height: 50px;
+    border: 1px dashed gray;
+    margin-bottom: 15px;
+}
+    table, th, td {
+        border: 1px solid black;
+        border-collapse: collapse;
+        padding: 8px;
+    }
+
+    table {
+        width: 100%;
+    }
+
+
+</style>
+
+
+</head>
+<body>
+
+
+
+
+
+
+<div class="container">
+    <div class="header"><h2 style="text-align:center">To Do List</h2> </div>
+
+    <div class="main-box">
+        <div class="left-box">
+            <form method="post">
+                <h2>Add new task </h2>
+                {% csrf_token %}
+
+                {{ form|crispy }}
+
+                <div class="mb-3">
+                    <input type="submit">
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+</div>
+
+
+</body>
+</html>
